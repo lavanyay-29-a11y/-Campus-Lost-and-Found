@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Item Details</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        🎓 Sai University
+        <span>Campus Lost & Found</span>
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+        <a href="items.html">Browse Items</a>
+        <a href="dashboard.html">Dashboard</a>
+
+    </nav>
+
+</header>
+
+
+<div class="form-container">
+
+    <div id="itemDetails">
+        Loading...
+    </div>
+
+</div>
+
+
+<script>
+
+const params =
+    new URLSearchParams(window.location.search);
+
+const id =
+    params.get("id");
+
+
+async function loadItem() {
+
+    if (!id) {
+
+        document.getElementById(
+            "itemDetails"
+        ).innerHTML =
+            "<p>Item ID missing.</p>";
+
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(`/api/items/${id}`);
+
+        const item =
+            await response.json();
+
+
+        if (!response.ok) {
+            throw new Error(item.message);
+        }
+
+
+        let claimSection = "";
+
+
+        if (item.type === "Found" &&
+            item.status === "Active") {
+
+            claimSection = `
+
+                <hr>
+
+                <h2>Claim This Item</h2>
+
+                <div id="claimMessage"></div>
+
+                <form id="claimForm">
+
+                    <div class="form-group">
+
+                        <label>
+                            Why do you believe this item belongs to you?
+                        </label>
+
+                        <textarea
+                            id="claimText"
+                            required
+                            placeholder="Provide details..."
+                        ></textarea>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn primary"
+                    >
+                        Submit Claim
+                    </button>
+
+                </form>
+            `;
+        }
+
+
+        document.getElementById(
+            "itemDetails"
+        ).innerHTML = `
+
+            ${
+                item.imageUrl
+                ?
+                `<img
+                    src="${item.imageUrl}"
+                    alt="${item.title}"
+                    style="width:100%; max-height:300px; object-fit:cover; border-radius:10px;"
+                >`
+                :
+                ""
+            }
+
+            <span class="badge">
+                ${item.type}
+            </span>
+
+            <h1>
+                ${item.title}
+            </h1>
+
+            <p>
+                <strong>Description:</strong>
+                ${item.description}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                ${item.category}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                ${item.location}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                ${item.status}
+            </p>
+
+            <p>
+                <strong>Reported by:</strong>
+                ${item.createdBy?.name || "User"}
+            </p>
+
+            ${claimSection}
+
+        `;
+
+
+        const claimForm =
+            document.getElementById("claimForm");
+
+
+        if (claimForm) {
+
+            claimForm.addEventListener(
+                "submit",
+                submitClaim
+            );
+        }
+
+
+    } catch (error) {
+
+        document.getElementById(
+            "itemDetails"
+        ).innerHTML =
+            `<p>${error.message}</p>`;
+    }
+}
+
+
+async function submitClaim(event) {
+
+    event.preventDefault();
+
+
+    const token =
+        localStorage.getItem("token");
+
+
+    if (!token) {
+
+        alert("Please login first.");
+
+        window.location.href =
+            "login.html";
+
+        return;
+    }
+
+
+    const message =
+        document.getElementById(
+            "claimText"
+        ).value;
+
+
+    const response =
+        await fetch(
+            "/api/claims",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                        "application/json",
+
+                    "Authorization":
+                        `Bearer ${token}`
+
+                },
+
+                body: JSON.stringify({
+
+                    itemId: id,
+
+                    message
+
+                })
+
+            }
+        );
+
+
+    const result =
+        await response.json();
+
+
+    const claimMessage =
+        document.getElementById(
+            "claimMessage"
+        );
+
+
+    if (!response.ok) {
+
+        claimMessage.className =
+            "message error";
+
+        claimMessage.textContent =
+            result.message;
+
+        return;
+    }
+
+
+    claimMessage.className =
+        "message success";
+
+    claimMessage.textContent =
+        "Claim submitted successfully!";
+
+}
+
+
+loadItem();
+
+</script>
+
+</body>
+</html>
