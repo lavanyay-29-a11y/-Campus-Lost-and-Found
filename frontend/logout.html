@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logging Out</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eaf0f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .logout-card {
+            background: white;
+            padding: 45px 35px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(16, 47, 92, 0.12);
+        }
+
+        h1 {
+            color: #102f5c;
+        }
+
+        p {
+            color: #718096;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #102f5c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logout-card">
+        <h1>Logging Out...</h1>
+        <p>You are being safely logged out of your account.</p>
+        <p id="message">Please wait...</p>
+
+        <a href="login.html">Go to Login</a>
+    </div>
+
+    <script>
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        document.getElementById("message").textContent =
+            "You have been logged out successfully!";
+
+        setTimeout(function() {
+            window.location.replace("login.html");
+        }, 1500);
+    </script>
+
+</body>
+</html>

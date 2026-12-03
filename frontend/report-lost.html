@@ -1,270 +1,247 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Report Lost Item</title>
+    <title>Report Lost Item | Campus Lost & Found</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
 
+    <style>
+        body {
+            background: #f3f8f3;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            color: #26352a;
+        }
+
+        .lost-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .lost-card {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(39, 131, 76, 0.10);
+        }
+
+        .lost-icon {
+            width: 65px;
+            height: 65px;
+            background: #e5f4e8;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .lost-card h1 {
+            font-size: 29px;
+            color: #272783;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #718075;
+            font-size: 15px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border: 1px solid #dce7dd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fbfdfb;
+            color: #26352a;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #27834c;
+            box-shadow: 0 0 0 3px rgba(39, 131, 76, 0.10);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #27834c;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d683b;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #27834c;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .lost-card {
+                padding: 25px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .lost-card h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header class="navbar">
+    <div class="lost-page">
 
-    <div class="logo">
-        🎓 Sai University
-        <span>Campus Lost & Found</span>
+        <div class="lost-card">
+
+            <div class="lost-icon">🔍</div>
+
+            <h1>Report a Lost Item</h1>
+
+            <p class="subtitle">
+                Lost something on campus? Share the details below
+                so others can help you find it.
+            </p>
+
+            <form id="lostForm">
+
+                <div class="form-group">
+                    <label for="title">Item Name</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Example: Black Wallet"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Item Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe your item, its colour, brand, or any unique details..."
+                        required></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Books">Books</option>
+                            <option value="Documents">Documents</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date Lost</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Last Seen Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Example: Library, Block A"
+                        required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Lost Item
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <a href="dashboard.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
     </div>
 
-    <nav>
-
-        <a href="index.html">Home</a>
-        <a href="items.html">Browse Items</a>
-        <a href="dashboard.html">Dashboard</a>
-
-    </nav>
-
-</header>
-
-
-<div class="form-container">
-
-    <h1>Report Lost Item</h1>
-
-    <div id="message"></div>
-
-    <form id="lostForm">
-
-        <div class="form-group">
-
-            <label>Item Name</label>
-
-            <input
-                type="text"
-                id="title"
-                required
-                placeholder="Example: Black Wallet"
-            >
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Description</label>
-
-            <textarea
-                id="description"
-                required
-                placeholder="Describe the item"
-            ></textarea>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Category</label>
-
-            <select id="category" required>
-
-                <option value="">
-                    Select category
-                </option>
-
-                <option value="Electronics">
-                    Electronics
-                </option>
-
-                <option value="Documents">
-                    Documents
-                </option>
-
-                <option value="Wallet">
-                    Wallet
-                </option>
-
-                <option value="Keys">
-                    Keys
-                </option>
-
-                <option value="Books">
-                    Books
-                </option>
-
-                <option value="Clothing">
-                    Clothing
-                </option>
-
-                <option value="Other">
-                    Other
-                </option>
-
-            </select>
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Last Seen Location</label>
-
-            <input
-                type="text"
-                id="location"
-                required
-                placeholder="Example: Library"
-            >
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Date Lost</label>
-
-            <input
-                type="date"
-                id="date"
-                required
-            >
-
-        </div>
-
-
-        <div class="form-group">
-
-            <label>Image URL (Optional)</label>
-
-            <input
-                type="url"
-                id="imageUrl"
-                placeholder="https://..."
-            >
-
-        </div>
-
-
-        <button
-            type="submit"
-            class="btn primary"
-        >
-            Submit Lost Item
-        </button>
-
-    </form>
-
-</div>
-
-
-<script src="js/items.js"></script>
-
-<script>
-
-const lostForm =
-    document.getElementById("lostForm");
-
-lostForm.addEventListener("submit", async (event) => {
-
-    event.preventDefault();
-
-    const token =
-        localStorage.getItem("token");
-
-    if (!token) {
-
-        alert("Please login first.");
-
-        window.location.href =
-            "login.html";
-
-        return;
-    }
-
-    const data = {
-
-        title:
-            document.getElementById("title").value,
-
-        description:
-            document.getElementById("description").value,
-
-        category:
-            document.getElementById("category").value,
-
-        type: "Lost",
-
-        location:
-            document.getElementById("location").value,
-
-        date:
-            document.getElementById("date").value,
-
-        imageUrl:
-            document.getElementById("imageUrl").value
-
-    };
-
-
-    const response = await fetch(
-        "/api/items",
-        {
-
-            method: "POST",
-
-            headers: {
-
-                "Content-Type":
-                    "application/json",
-
-                "Authorization":
-                    `Bearer ${token}`
-
-            },
-
-            body: JSON.stringify(data)
-
-        }
-    );
-
-
-    const result =
-        await response.json();
-
-
-    const message =
-        document.getElementById("message");
-
-
-    if (!response.ok) {
-
-        message.className =
-            "message error";
-
-        message.textContent =
-            result.message;
-
-        return;
-    }
-
-
-    message.className =
-        "message success";
-
-    message.textContent =
-        "Lost item reported successfully!";
-
-
-    lostForm.reset();
-
-});
-
-</script>
+    <script src="report-lost.js"></script>
 
 </body>
 </html>
+

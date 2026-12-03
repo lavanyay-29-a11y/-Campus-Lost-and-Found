@@ -1,96 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard</title>
+    <title>My Dashboard - Campus Lost & Found</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="navbar">
+    <!-- Navigation Bar -->
+    <header class="navbar">
 
-    <div class="logo">
-        🎓 Sai University
-        <span>Campus Lost & Found</span>
-    </div>
-
-    <nav>
-
-        <a href="index.html">
-            Home
-        </a>
-
-        <a href="items.html">
-            Browse Items
-        </a>
-
-        <a href="report-lost.html">
-            Report Lost
-        </a>
-
-        <a href="report-found.html">
-            Report Found
-        </a>
-
-        <a href="#" id="logout">
-            Logout
-        </a>
-
-    </nav>
-
-</header>
-
-
-<main class="dashboard">
-
-    <h1>
-        My Dashboard
-    </h1>
-
-
-    <div class="dashboard-card">
-
-        <h2>
-            Welcome,
-            <span id="userName"></span>
-        </h2>
-
-        <p>
-            Email:
-            <span id="userEmail"></span>
-        </p>
-
-        <p>
-            Role:
-            <span id="userRole"></span>
-        </p>
-
-    </div>
-
-
-    <div class="dashboard-card">
-
-        <h2>
-            My Claims
-        </h2>
-
-        <div id="claims">
-            Loading...
+        <div class="logo">
+            🎓 Sai University
+            <span>Campus Lost & Found</span>
         </div>
 
-    </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="items.html">Browse Items</a>
+            <a href="report-lost.html">Report Lost</a>
+            <a href="report-found.html">Report Found</a>
+            <a href="#" id="logout">Logout</a>
+        </nav>
 
-</main>
+    </header>
 
+    <!-- Dashboard Section -->
+    <main class="dashboard">
 
-<script src="js/dashboard.js"></script>
+        <h1>My Dashboard</h1>
+
+        <p>Manage your account and track your claims.</p>
+
+        <!-- User Details -->
+        <div class="dashboard-card">
+
+            <h2>
+                Welcome, <span id="userName">Loading...</span>
+            </h2>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="userEmail">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                <span id="userRole">Loading...</span>
+            </p>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-card">
+
+            <h2>Quick Actions</h2>
+
+            <p>
+                <a href="items.html">Browse Available Items</a>
+            </p>
+
+            <p>
+                <a href="report-lost.html">Report a Lost Item</a>
+            </p>
+
+            <p>
+                <a href="report-found.html">Report a Found Item</a>
+            </p>
+
+        </div>
+
+        <!-- My Claims -->
+        <div class="dashboard-card">
+
+            <h2>My Claims</h2>
+
+            <div id="claims">
+                Loading your claims...
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Dashboard JavaScript -->
+    <script src="dashboard.js"></script>
 
 </body>
+
 </html>

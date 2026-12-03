@@ -1,140 +1,224 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal</title>
 
-    <title>Sai University - Campus Lost & Found</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <link rel="stylesheet" href="css/style.css">
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eaf0f8;
+            color: #172b4d;
+        }
+
+        header {
+            background: #102f5c;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b9d5ff;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #102f5c, #28558b);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #e0eaf8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .primary {
+            background: white;
+            color: #102f5c;
+        }
+
+        .secondary {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .features {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #102f5c;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(16, 47, 92, 0.08);
+        }
+
+        .feature-card .icon {
+            font-size: 35px;
+        }
+
+        .feature-card h3 {
+            color: #173f75;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #102f5c;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header class="navbar">
-
-    <div class="logo">
-        🎓 Sai University
-        <span>Campus Lost & Found</span>
-    </div>
+<header>
+    <div class="logo">🎓 Campus Lost & Found</div>
 
     <nav>
         <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
         <a href="items.html">Browse Items</a>
-        <a href="report-lost.html">Report Lost</a>
-        <a href="report-found.html">Report Found</a>
-        <a href="login.html" id="loginLink">Login</a>
-        <a href="register.html" id="registerLink">Register</a>
-        <a href="dashboard.html" id="dashboardLink" class="hidden">
-            Dashboard
-        </a>
-        <a href="#" id="logoutLink" class="hidden">
-            Logout
-        </a>
+        <a href="logout.html">Logout</a>
     </nav>
-
 </header>
 
-
-<main>
-
 <section class="hero">
-
-    <div class="hero-content">
-
-        <p class="small-title">
-            SAI UNIVERSITY
-        </p>
-
-        <h1>
-            Campus Lost & Found Portal
-        </h1>
-
-        <p>
-            Lost something on campus? Found something that belongs
-            to someone else? Help reconnect lost items with their owners.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="report-lost.html" class="btn primary">
-                Report Lost Item
-            </a>
-
-            <a href="report-found.html" class="btn secondary">
-                Report Found Item
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="section">
-
-    <h2>How It Works</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🔍</div>
-            <h3>Search</h3>
-            <p>
-                Browse reported lost and found items
-                across the campus.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">📢</div>
-            <h3>Report</h3>
-            <p>
-                Report an item you lost or found.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🤝</div>
-            <h3>Reconnect</h3>
-            <p>
-                Help students reconnect with their
-                belongings.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<section class="about section">
-
-    <h2>About the Portal</h2>
+    <h1>Lost Something on Campus?</h1>
 
     <p>
-        The Sai University Campus Lost & Found Portal is a
-        centralized platform for students and campus members
-        to report, search and manage lost and found items.
+        Welcome to the Campus Lost and Found Portal.
+        Report lost belongings, discover found items,
+        and reconnect people with their valuable possessions.
     </p>
 
+    <div class="hero-buttons">
+        <a href="register.html" class="btn primary">Get Started</a>
+        <a href="items.html" class="btn secondary">Browse Items</a>
+    </div>
 </section>
 
-</main>
+<section class="features">
+    <h2>How Our Portal Helps</h2>
 
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="icon">🔍</div>
+            <h3>Report Lost Items</h3>
+            <p>Share details about belongings you have lost on campus.</p>
+            <a href="report-lost.html">Report Lost</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📦</div>
+            <h3>Report Found Items</h3>
+            <p>Help others by reporting items you have found.</p>
+            <a href="report-found.html">Report Found</a>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🤝</div>
+            <h3>Claim Your Items</h3>
+            <p>Browse found belongings and submit a claim to recover them.</p>
+            <a href="items.html">Browse Items</a>
+        </div>
+
+    </div>
+</section>
 
 <footer>
-
-    <p>
-        © 2026 Sai University Campus Lost & Found Portal
-    </p>
-
+    <p>© 2026 Campus Lost & Found Portal. All Rights Reserved.</p>
 </footer>
-
-
-<script src="js/main.js"></script>
 
 </body>
 </html>
